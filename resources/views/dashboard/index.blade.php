@@ -7,7 +7,7 @@
         <h1 class="page-title">Dashboard</h1>
         <p class="page-subtitle">Ringkasan aktivitas peminjaman lab dan alat praktikum</p>
     </div>
-    <a href="{{ route('peminjaman.create') }}" class="btn btn-primary px-4" style="border-radius: 8px; font-weight: 600;">
+    <a href="{{ route('peminjaman.create') }}" class="btn btn-primary">
         <i class="bi bi-plus-lg me-2"></i> Ajukan Peminjaman
     </a>
 </div>
@@ -55,12 +55,10 @@
 <!-- Recent peminjaman -->
 <div class="card">
     <div class="card-header d-flex align-items-center justify-content-between">
-        <div>
-            <span class="d-flex align-items-center gap-2">
-                <i class="bi bi-clock-history" style="color: var(--accent);"></i>
-                Peminjaman Terkini
-            </span>
-        </div>
+        <span class="d-flex align-items-center gap-2">
+            <i class="bi bi-clock-history" style="color: var(--accent);"></i>
+            Peminjaman Terkini
+        </span>
         <a href="{{ route('peminjaman.index') }}" style="font-size: 0.82rem; font-weight: 600; color: var(--accent); text-decoration: none;">
             Lihat semua <i class="bi bi-arrow-right"></i>
         </a>
@@ -84,7 +82,12 @@
                     @forelse($peminjaman as $p)
                     <tr>
                         <td><span class="code">{{ $p->kode }}</span></td>
-                        <td>{{ $p->user->name ?? '-' }}</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="avatar-chip sm">{{ strtoupper(substr($p->user->name ?? '?', 0, 1)) }}</div>
+                                <span>{{ $p->user->name ?? '-' }}</span>
+                            </div>
+                        </td>
                         <td>{{ $p->lab->nama ?? '-' }}</td>
                         <td>{{ \Carbon\Carbon::parse($p->tgl_pinjam)->format('d M Y') }}</td>
                         <td>

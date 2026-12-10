@@ -16,7 +16,7 @@
         <div class="card h-100">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <div class="d-flex align-items-center gap-2">
-                    <div style="width:32px;height:32px;background:var(--accent-light);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--accent);">
+                    <div style="width:36px;height:36px;background:var(--accent-light);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--accent);">
                         <i class="bi bi-building"></i>
                     </div>
                     <span style="font-weight:600;">{{ $lab->nama }}</span>
@@ -66,8 +66,7 @@
             <span style="font-weight:600;">Daftar Alat</span>
         </div>
         <form method="GET" class="d-flex gap-2">
-            <select name="lab_id" class="form-select form-select-sm" style="border-radius:8px;width:auto;"
-                    onchange="this.form.submit()">
+            <select name="lab_id" class="form-select" style="border-radius:8px;width:auto;" onchange="this.form.submit()">
                 <option value="">Semua Lab</option>
                 @foreach($labs as $lab)
                 <option value="{{ $lab->id }}" {{ request('lab_id') == $lab->id ? 'selected' : '' }}>{{ $lab->nama }}</option>

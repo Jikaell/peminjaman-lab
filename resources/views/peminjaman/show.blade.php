@@ -5,16 +5,13 @@
 <div class="page-header">
     <div>
         <h1 class="page-title">Detail Peminjaman</h1>
-        <p class="page-subtitle">
-            <span class="code">{{ $peminjaman->kode }}</span>
-        </p>
+        <p class="page-subtitle"><span class="code">{{ $peminjaman->kode }}</span></p>
     </div>
     <div class="d-flex align-items-center gap-2">
-        <span class="status-badge {{ $peminjaman->status }}" style="font-size: 0.85rem; padding: 0.5rem 1rem;">
-            <span class="dot" style="width:9px; height:9px;"></span>
-            {{ ucfirst($peminjaman->status) }}
+        <span class="status-badge {{ $peminjaman->status }}">
+            <span class="dot"></span>{{ ucfirst($peminjaman->status) }}
         </span>
-        <a href="{{ route('peminjaman.index') }}" class="action-btn" style="margin-left: 0.5rem;">
+        <a href="{{ route('peminjaman.index') }}" class="action-btn">
             <i class="bi bi-arrow-left"></i> Kembali
         </a>
     </div>
@@ -25,17 +22,15 @@
     <div class="col-lg-8">
         <!-- Info card -->
         <div class="card mb-4">
-            <div class="card-header">
-                <i class="bi bi-info-circle me-2" style="color: var(--accent);"></i>
-                Informasi Peminjaman
+            <div class="card-header d-flex align-items-center gap-2">
+                <i class="bi bi-info-circle" style="color: var(--accent);"></i>
+                <span style="font-weight:600;">Informasi Peminjaman</span>
             </div>
             <dl class="detail-list mb-0">
                 <dt>Peminjam</dt>
                 <dd>
                     <div class="d-flex align-items-center gap-2">
-                        <div style="width:28px;height:28px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.75rem;font-weight:700;">
-                            {{ strtoupper(substr($peminjaman->user->name ?? '?', 0, 1)) }}
-                        </div>
+                        <div class="avatar-chip">{{ strtoupper(substr($peminjaman->user->name ?? '?', 0, 1)) }}</div>
                         <div>
                             <div style="font-weight:600;font-size:0.875rem;">{{ $peminjaman->user->name ?? '-' }}</div>
                             <div style="font-size:0.78rem;color:var(--text-secondary);">{{ $peminjaman->user->email ?? '-' }}</div>
@@ -45,7 +40,7 @@
 
                 <dt>Lab</dt>
                 <dd>
-                    {{ $peminjaman->lab->nama ?? '-' }}
+                    <div style="font-weight:500;">{{ $peminjaman->lab->nama ?? '-' }}</div>
                     <span style="color:var(--text-secondary);font-size:0.82rem;">({{ $peminjaman->lab->lokasi ?? '-' }})</span>
                 </dd>
 
@@ -54,9 +49,7 @@
                     <i class="bi bi-calendar-event me-1" style="color:var(--text-secondary);"></i>
                     {{ \Carbon\Carbon::parse($peminjaman->tgl_pinjam)->format('d F Y') }}
                     @if($peminjaman->jam_mulai && $peminjaman->jam_selesai)
-                        <span style="color:var(--text-secondary);font-size:0.82rem;">
-                            · {{ $peminjaman->jam_mulai }} – {{ $peminjaman->jam_selesai }}
-                        </span>
+                        <span style="color:var(--text-secondary);font-size:0.82rem;">· {{ $peminjaman->jam_mulai }} – {{ $peminjaman->jam_selesai }}</span>
                     @endif
                 </dd>
 
@@ -65,9 +58,7 @@
                     <i class="bi bi-calendar-check me-1" style="color:var(--text-secondary);"></i>
                     {{ \Carbon\Carbon::parse($peminjaman->tgl_kembali)->format('d F Y') }}
                     @if($peminjaman->tgl_kembali_aktual)
-                        <span style="color:var(--text-secondary);font-size:0.82rem;">
-                            · Dikembalikan: {{ \Carbon\Carbon::parse($peminjaman->tgl_kembali_aktual)->format('d F Y') }}
-                        </span>
+                        <span style="color:var(--text-secondary);font-size:0.82rem;">· Dikembalikan: {{ \Carbon\Carbon::parse($peminjaman->tgl_kembali_aktual)->format('d F Y') }}</span>
                     @endif
                 </dd>
 
@@ -76,7 +67,7 @@
 
                 @if($peminjaman->alasan_tolak)
                 <dt>Alasan Tolak</dt>
-                <dd class="text-danger" style="font-weight:500;">{{ $peminjaman->alasan_tolak }}</dd>
+                <dd style="color:#dc2626;font-weight:600;">{{ $peminjaman->alasan_tolak }}</dd>
                 @endif
 
                 @if($peminjaman->disetujuioleh)
@@ -93,9 +84,9 @@
 
         <!-- Alat card -->
         <div class="card">
-            <div class="card-header">
-                <i class="bi bi-box me-2" style="color: var(--accent);"></i>
-                Alat yang Dipinjam
+            <div class="card-header d-flex align-items-center gap-2">
+                <i class="bi bi-box" style="color: var(--accent);"></i>
+                <span style="font-weight:600;">Alat yang Dipinjam</span>
             </div>
             <div class="card-body p-0">
                 @if(count($peminjaman->details) > 0)
@@ -128,19 +119,20 @@
                                 <td class="text-end" style="font-weight:600;">{{ $d->jumlah }}</td>
                                 @if($d->kondisi_kembali)
                                 <td class="text-end">
-                                    <span class="badge @if($d->kondisi_kembali==='baik') bg-success-soft @elseif($d->kondisi_kembali==='rusak') bg-danger-soft @else bg-secondary-soft @endif"
-                                          style="background:#f1f5f9;color:#475569;padding:0.25rem 0.5rem;border-radius:5px;font-size:0.75rem;font-weight:600;">
+                                    <span class="badge" style="background: @if($d->kondisi_kembali==='baik') #f0fdf4;color:#15803d; @elseif($d->kondisi_kembali==='rusak') #fef2f2;color:#b91c1c; @else #f1f5f9;color:#475569; @endif padding:0.25rem 0.5rem;border-radius:5px;font-size:0.75rem;font-weight:600;">
                                         {{ ucfirst($d->kondisi_kembali) }}
                                     </span>
                                 </td>
                                 @endif
                             </tr>
                             @empty
-                            <tr><td colspan="5">
-                                <div class="empty-state">
-                                    <div class="empty-state-title">Belum ada alat</div>
-                                </div>
-                            </td></tr>
+                            <tr>
+                                <td colspan="{{ $peminjaman->kondisi_kembali ? 5 : 4 }}">
+                                    <div class="empty-state">
+                                        <div class="empty-state-title">Belum ada alat</div>
+                                    </div>
+                                </td>
+                            </tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -155,9 +147,9 @@
         @if(auth()->user()->isLaboran())
         @if($peminjaman->status === 'pending')
         <div class="card mb-4" id="approve">
-            <div class="card-header">
-                <i class="bi bi-check-circle me-2" style="color: var(--accent);"></i>
-                Proses Peminjaman
+            <div class="card-header d-flex align-items-center gap-2">
+                <i class="bi bi-check-circle" style="color: var(--accent);"></i>
+                <span style="font-weight:600;">Proses Peminjaman</span>
             </div>
             <div class="card-body">
                 <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:1rem;">
@@ -173,9 +165,9 @@
                             <i class="bi bi-x-lg me-1"></i> Tolak
                         </button>
                     </div>
-                    <div class="d-none" id="alasanBox">
+                    <div id="alasanBox" style="display:none;">
                         <label class="form-label">Alasan Penolakan <span class="text-danger">*</span></label>
-                        <textarea name="alasan_tolak" class="form-control" rows="3" placeholder="Jelaskan alasan penolakan..." style="border-radius:8px;" required></textarea>
+                        <textarea name="alasan_tolak" class="form-control" rows="3" placeholder="Jelaskan alasan penolakan..." required></textarea>
                     </div>
                 </form>
             </div>
@@ -184,9 +176,9 @@
 
         @if($peminjaman->status === 'disetujui')
         <div class="card mb-4">
-            <div class="card-header">
-                <i class="bi bi-box-arrow-down me-2" style="color: var(--accent);"></i>
-                Serah Terima
+            <div class="card-header d-flex align-items-center gap-2">
+                <i class="bi bi-box-arrow-down" style="color: var(--accent);"></i>
+                <span style="font-weight:600;">Serah Terima</span>
             </div>
             <div class="card-body">
                 <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:1rem;">
@@ -194,8 +186,7 @@
                 </p>
                 <form action="{{ route('peminjaman.serah-terima', $peminjaman->id) }}" method="POST">
                     @csrf
-                    <button type="submit" class="btn btn-primary w-100" style="border-radius:8px;font-weight:600;padding:0.7rem;"
-                            onclick="return confirm('Serah terima alat? Stok akan berkurang.');">
+                    <button type="submit" class="btn btn-primary w-100" style="border-radius:8px;font-weight:600;padding:0.7rem;" onclick="return confirm('Serah terima alat? Stok akan berkurang.');">
                         <i class="bi bi-box-arrow-down me-2"></i> Proses Serah Terima
                     </button>
                 </form>
@@ -205,9 +196,9 @@
 
         @if(in_array($peminjaman->status, ['dipinjam', 'terlambat']))
         <div class="card mb-4">
-            <div class="card-header">
-                <i class="bi bi-box-arrow-up me-2" style="color: var(--accent);"></i>
-                Pengembalian
+            <div class="card-header d-flex align-items-center gap-2">
+                <i class="bi bi-box-arrow-up" style="color: var(--accent);"></i>
+                <span style="font-weight:600;">Pengembalian</span>
             </div>
             <div class="card-body">
                 <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:1rem;">
@@ -223,9 +214,9 @@
 
         @if($peminjaman->status === 'pending' && auth()->user()->role === 'peminjam')
         <div class="card mb-4">
-            <div class="card-header">
-                <i class="bi bi-x-circle me-2" style="color: var(--accent);"></i>
-                Batalkan
+            <div class="card-header d-flex align-items-center gap-2">
+                <i class="bi bi-x-circle" style="color: var(--accent);"></i>
+                <span style="font-weight:600;">Batalkan</span>
             </div>
             <div class="card-body">
                 <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:1rem;">
@@ -233,8 +224,7 @@
                 </p>
                 <form action="{{ route('peminjaman.batalkan', $peminjaman->id) }}" method="POST">
                     @csrf
-                    <button type="submit" class="btn btn-outline-danger w-100" style="border-radius:8px;font-weight:600;padding:0.7rem;"
-                            onclick="return confirm('Batalkan peminjaman ini?');">
+                    <button type="submit" class="btn btn-outline-danger w-100" style="border-radius:8px;font-weight:600;padding:0.7rem;" onclick="return confirm('Batalkan peminjaman ini?');">
                         <i class="bi bi-x-circle me-2"></i> Batalkan Peminjaman
                     </button>
                 </form>
@@ -245,23 +235,20 @@
         <!-- Status log -->
         @if($peminjaman->statusLog->count() > 0)
         <div class="card">
-            <div class="card-header">
-                <i class="bi bi-clock-history me-2" style="color: var(--accent);"></i>
-                Riwayat Status
+            <div class="card-header d-flex align-items-center gap-2">
+                <i class="bi bi-clock-history" style="color: var(--accent);"></i>
+                <span style="font-weight:600;">Riwayat Status</span>
             </div>
             <div class="card-body">
-                <div style="display:flex;flex-direction:column;gap:0;">
+                <div class="timeline">
                     @foreach($peminjaman->statusLog as $log)
-                    <div class="d-flex gap-3" style="padding:0.75rem 0; {{ !$loop->last ? 'border-bottom:1px solid var(--border);' : '' }}">
-                        <div style="width:32px;height:32px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0;">
+                    <div class="timeline-item">
+                        <div class="tl-icon">
                             <i class="bi @if($log->status_sebelum === null) 'bi-plus-circle' @elseif($log->status_sesudah === 'pending') 'bi-hourglass-split' @elseif($log->status_sesudah === 'disetujui') 'bi-check-circle' @elseif($log->status_sesudah === 'ditolak') 'bi-x-circle' @elseif($log->status_sesudah === 'dipinjam') 'bi-box-arrow-down' @elseif($log->status_sesudah === 'selesai') 'bi-box-arrow-up' @elseif($log->status_sesudah === 'terlambat') 'bi-exclamation-triangle' @else 'bi-archive' @endif"></i>
                         </div>
                         <div style="flex:1;min-width:0;">
                             <div style="font-size:0.85rem;font-weight:600;">
-                                @if($log->status_sebelum)
-                                    {{ $log->status_sebelum }} →
-                                @endif
-                                {{ $log->status_sesudah }}
+                                @if($log->status_sebelum) {{ $log->status_sebelum }} → @endif {{ $log->status_sesudah }}
                             </div>
                             @if($log->keterangan)
                             <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.15rem;">{{ $log->keterangan }}</div>
@@ -291,7 +278,7 @@ document.getElementById('btnTolak')?.addEventListener('click', function(e) {
     }
     var textarea = document.querySelector('#approve textarea[name="alasan_tolak"]');
     if (textarea) textarea.value = alasan;
-    document.getElementById('alasanBox').classList.remove('d-none');
+    document.getElementById('alasanBox').style.display = 'block';
 });
 </script>
 

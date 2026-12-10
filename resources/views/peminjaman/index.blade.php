@@ -7,38 +7,36 @@
         <h1 class="page-title">Peminjaman</h1>
         <p class="page-subtitle">Daftar seluruh peminjaman alat praktikum dan ruang lab</p>
     </div>
-    <a href="{{ route('peminjaman.create') }}" class="btn btn-primary px-4" style="border-radius: 8px; font-weight: 600;">
+    <a href="{{ route('peminjaman.create') }}" class="btn btn-primary">
         <i class="bi bi-plus-lg me-2"></i> Ajukan Peminjaman
     </a>
 </div>
 
 @if(auth()->user()->role !== 'peminjam')
-<div class="mb-4">
-    <div class="filter-pills">
-        <a href="{{ route('peminjaman.index') }}" class="filter-pill {{ !request('status') ? 'active' : '' }}">
-            Semua
-        </a>
-        <a href="{{ route('peminjaman.index', ['status' => 'pending']) }}" class="filter-pill {{ request('status') === 'pending' ? 'active' : '' }}">
-            <span class="dot" style="background:#f59e0b; width:7px; height:7px; border-radius:50%; display:inline-block;"></span>
-            Pending
-        </a>
-        <a href="{{ route('peminjaman.index', ['status' => 'disetujui']) }}" class="filter-pill {{ request('status') === 'disetujui' ? 'active' : '' }}">
-            <span class="dot" style="background:#22c55e; width:7px; height:7px; border-radius:50%; display:inline-block;"></span>
-            Disetujui
-        </a>
-        <a href="{{ route('peminjaman.index', ['status' => 'dipinjam']) }}" class="filter-pill {{ request('status') === 'dipinjam' ? 'active' : '' }}">
-            <span class="dot" style="background:#3b82f6; width:7px; height:7px; border-radius:50%; display:inline-block;"></span>
-            Dipinjam
-        </a>
-        <a href="{{ route('peminjaman.index', ['status' => 'terlambat']) }}" class="filter-pill {{ request('status') === 'terlambat' ? 'active' : '' }}">
-            <span class="dot" style="background:#ef4444; width:7px; height:7px; border-radius:50%; display:inline-block;"></span>
-            Terlambat
-        </a>
-        <a href="{{ route('peminjaman.index', ['status' => 'selesai']) }}" class="filter-pill {{ request('status') === 'selesai' ? 'active' : '' }}">
-            <span class="dot" style="background:#94a3b8; width:7px; height:7px; border-radius:50%; display:inline-block;"></span>
-            Selesai
-        </a>
-    </div>
+<div class="filter-pills">
+    <a href="{{ route('peminjaman.index') }}" class="filter-pill {{ !request('status') ? 'active' : '' }}">
+        Semua
+    </a>
+    <a href="{{ route('peminjaman.index', ['status' => 'pending']) }}" class="filter-pill {{ request('status') === 'pending' ? 'active' : '' }}">
+        <span class="pill-dot" style="background:#f59e0b;"></span>
+        Pending
+    </a>
+    <a href="{{ route('peminjaman.index', ['status' => 'disetujui']) }}" class="filter-pill {{ request('status') === 'disetujui' ? 'active' : '' }}">
+        <span class="pill-dot" style="background:#22c55e;"></span>
+        Disetujui
+    </a>
+    <a href="{{ route('peminjaman.index', ['status' => 'dipinjam']) }}" class="filter-pill {{ request('status') === 'dipinjam' ? 'active' : '' }}">
+        <span class="pill-dot" style="background:#3b82f6;"></span>
+        Dipinjam
+    </a>
+    <a href="{{ route('peminjaman.index', ['status' => 'terlambat']) }}" class="filter-pill {{ request('status') === 'terlambat' ? 'active' : '' }}">
+        <span class="pill-dot" style="background:#ef4444;"></span>
+        Terlambat
+    </a>
+    <a href="{{ route('peminjaman.index', ['status' => 'selesai']) }}" class="filter-pill {{ request('status') === 'selesai' ? 'active' : '' }}">
+        <span class="pill-dot" style="background:#94a3b8;"></span>
+        Selesai
+    </a>
 </div>
 @endif
 
@@ -65,7 +63,12 @@
                     <tr>
                         <td><span class="code">{{ $p->kode }}</span></td>
                         @if(auth()->user()->role !== 'peminjam')
-                        <td>{{ $p->user->name ?? '-' }}</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="avatar-chip sm">{{ strtoupper(substr($p->user->name ?? '?', 0, 1)) }}</div>
+                                <span>{{ $p->user->name ?? '-' }}</span>
+                            </div>
+                        </td>
                         @endif
                         <td>{{ $p->lab->nama ?? '-' }}</td>
                         <td>{{ \Carbon\Carbon::parse($p->tgl_pinjam)->format('d M Y') }}</td>

@@ -18,9 +18,9 @@
 <form action="{{ route('peminjaman.kembalikan', $peminjaman->id) }}" method="POST">
     @csrf
     <div class="card">
-        <div class="card-header">
-            <i class="bi bi-box-arrow-up me-2" style="color: var(--accent);"></i>
-            Detail Pengembalian
+        <div class="card-header d-flex align-items-center gap-2">
+            <i class="bi bi-box-arrow-up" style="color: var(--accent);"></i>
+            <span style="font-weight:600;">Detail Pengembalian</span>
         </div>
         <div class="card-body p-0">
             <div class="table-responsive">

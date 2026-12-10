@@ -11,9 +11,9 @@
 
 <!-- Add user -->
 <div class="card mb-4">
-    <div class="card-header">
-        <i class="bi bi-person-plus me-2" style="color: var(--accent);"></i>
-        Tambah Pengguna
+    <div class="card-header d-flex align-items-center gap-2">
+        <i class="bi bi-person-plus" style="color: var(--accent);"></i>
+        <span style="font-weight:600;">Tambah Pengguna</span>
     </div>
     <div class="card-body">
         <form action="{{ route('users.store') }}" method="POST">
@@ -55,9 +55,9 @@
 
 <!-- User list -->
 <div class="card">
-    <div class="card-header">
-        <i class="bi bi-people me-2" style="color: var(--accent);"></i>
-        Daftar Pengguna
+    <div class="card-header d-flex align-items-center gap-2">
+        <i class="bi bi-people" style="color: var(--accent);"></i>
+        <span style="font-weight:600;">Daftar Pengguna</span>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -72,22 +72,20 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($users as $u)
+                    @forelse($users as $u)
                     <tr>
                         <td>
                             <div class="d-flex align-items-center gap-2">
-                                <div style="width:32px;height:32px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.75rem;font-weight:700;flex-shrink:0;">
-                                    {{ strtoupper(substr($u->name, 0, 1)) }}
-                                </div>
+                                <div class="avatar-chip">{{ strtoupper(substr($u->name, 0, 1)) }}</div>
                                 <span style="font-weight:500;">{{ $u->name }}</span>
                             </div>
                         </td>
                         <td style="color:var(--text-secondary);">{{ $u->email }}</td>
                         <td>
                             @if($u->nims)
-                                <span class="code">{{ $u->nims }}</span>
+                            <span class="code">{{ $u->nims }}</span>
                             @else
-                                <span style="color:var(--text-secondary);">—</span>
+                            <span style="color:var(--text-secondary);">—</span>
                             @endif
                         </td>
                         <td>
@@ -107,7 +105,7 @@
                             <form action="{{ route('users.destroy', $u->id) }}" method="POST" class="d-inline">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="action-btn danger"
-                                        onclick="return confirm('Hapus pengguna {{ $u->name }}?')">
+                                        onclick="return confirm('Hapus pengguna {{ $u->name }}?');">
                                     <i class="bi bi-trash"></i> Hapus
                                 </button>
                             </form>
@@ -116,7 +114,13 @@
                             @endif
                         </td>
                     </tr>
-                    @endforeach
+                    @empty
+                    <tr><td colspan="5">
+                        <div class="empty-state">
+                            <div class="empty-state-title">Belum ada pengguna</div>
+                        </div>
+                    </td></tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
