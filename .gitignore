@@ -1,0 +1,11 @@
+# Laravel project — do NOT commit
+.env
+/vendor
+/bootstrap/cache/packages.php
+/bootstrap/cache/services.php
+/check.php
+/check_cache.php
+*.sqlite
+.phpunit.result.cache
+storage/logs/laravel.log
+bootstrap/patch.php
