@@ -110,3 +110,4 @@ Pending ──► Disetujui ──► Dipinjam ──► Selesai
 | 2 | `APP_NAME=Peminjaman Lab` di `.env` gagal parse phpdotenv (spasi) | Ganti `APP_NAME=Peminjaman_Lab` (tanpa spasi) |
 | 3 | FormRequest `after()` tidak bisa tambah error di Laravel 11 → validasi bisnis tidak jalan | Pindah validasi bisnis ke controller + service (try-catch) |
 | 4 | `StatusLog::$timestamps` pakai `protected`, PHP 8.4 error "must be public" | Ubah ke `public $timestamps = false` |
+| 5 | Blade `@foreach` di dalam JS template literal (backtick) tidak di-render → error saat halaman create dibuka | Ganti: simpan data alat via `@json`, bangun opsi dropdown di JS dari array |
