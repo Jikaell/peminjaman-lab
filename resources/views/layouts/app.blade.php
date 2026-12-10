@@ -715,7 +715,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
-    @if($errors->any())
+    @if(isset($errors) && $errors->any())
         <div class="alert alert-danger alert-dismissible mb-4" role="alert">
             <i class="bi bi-exclamation-triangle-fill alert-icon"></i>
             <div class="flex-grow-1">

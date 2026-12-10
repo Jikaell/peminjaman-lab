@@ -112,8 +112,11 @@
 </form>
 
 <script>
+@php
+    $alatData = $alat->map(fn($a) => ['id' => $a->id, 'nama' => $a->nama, 'lab_id' => $a->lab_id, 'stok' => $a->stok_tersedia, 'lab_nama' => $a->lab->nama ?? '']);
+@endphp
 var rowCount = 1;
-var allAlat = @json($alat->map(fn($a) => ['id' => $a->id, 'nama' => $a->nama, 'lab_id' => $a->lab_id, 'stok' => $a->stok_tersedia, 'lab_nama' => $a->lab->nama ?? '']));
+var allAlat = @json($alatData);
 
 function removeRow(btn) {
     var row = btn.closest('.alat-row');
