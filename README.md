@@ -106,6 +106,7 @@ Pending ──► Disetujui ──► Dipinjam ──► Selesai
 
 | # | Bug AI | Perbaikan |
 |---|--------|-----------|
-| 1 | `kategori.lab_id` tipe `string`, tidak cocok dengan FK `unsignedBigInteger` | Ubah ke `unsignedBigInteger` di migration |
-| 2 | `APP_NAME=Peminjaman Lab` di `.env` gagal parse phpdotenv (spasi tanpa quotes) | Ganti `APP_NAME=Peminjaman_Lab` (tanpa spasi) |
-| 3 | AI membuat seeder dengan `stok_tersedia` = 0, alat tidak bisa dipinjam di demo | Set `stok_tersedia` = `stok_total` di seeder agar alat tersedia |
+| 1 | `kategori.lab_id` tipe `string`, tidak cocok FK `unsignedBigInteger` → error saat migrate | Ubah ke `unsignedBigInteger` di migration |
+| 2 | `APP_NAME=Peminjaman Lab` di `.env` gagal parse phpdotenv (spasi) | Ganti `APP_NAME=Peminjaman_Lab` (tanpa spasi) |
+| 3 | FormRequest `after()` tidak bisa tambah error di Laravel 11 → validasi bisnis tidak jalan | Pindah validasi bisnis ke controller + service (try-catch) |
+| 4 | `StatusLog::$timestamps` pakai `protected`, PHP 8.4 error "must be public" | Ubah ke `public $timestamps = false` |
