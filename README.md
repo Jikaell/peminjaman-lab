@@ -52,9 +52,12 @@ CREATE DATABASE peminjaman_lab CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 ### 5. Migrate dan seed
 ```bash
-php artisan migrate --force
+php artisan migrate:fresh --force
 php artisan db:seed --force
 ```
+
+> **Reset data**: jalankan kedua perintah di atas untuk mengembalikan schema + seed awal.
+> Perintah ini menghapus semua data dan membuatnya dari nol. Gunakan setelah `migrate:fresh` agar konsisten.
 
 ### 6. Jalankan server
 ```bash
